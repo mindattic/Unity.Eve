@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "Unity Eve",
+  "kind": "game",
+  "tagline": "One night in Kingsport. Time stops when you act.",
+  "summary": "Unity Eve is a cel-shaded, hand-inked survival-horror RPG vertical slice in Unity 6, with Parasite Eve's real-time/pause Active Time Battle and an original perfect-dodge Focus mechanic, built entirely from free CC0 and OFL assets.",
+  "pitchTitle": "The battle system nobody had rebuilt",
+  "pitch": [
+    "Parasite Eve's battles were unlike anything else: you move in real time while a gauge fills, then the world freezes when you act, and a dome around you decides what your weapon can reach. No open-source recreation of that system existed, so Unity Eve builds one, down to PE1's own gauge formula.",
+    "It then adds ideas of its own. Dodge so a strike lands within 0.3 seconds and time drops to 15% for **Focus**: three free moves, a quick heal, a guaranteed weak-point shot or a riposte. A Max Payne-style shootdodge lets Kat leap and fire, untouchable until she lands. Neither is ever required; the command menu alone wins every fight.",
+    "The slice is a complete night: from the bus stop through Ashgrove Street, the Market Square, Willow Lane and Kingsport Foods to the Mito Mother in the nave of Saint Ansel's, with objectives, payphone saves, music and an ending tally. Two optional districts, Ashgrove Park and Ashgrove School, are open to explore.",
+    "Everything on screen is free and committed to the repo: every model, sound and font is CC0 or OFL, and gunshots and stingers are synthesized in code. A full-screen ink pass, flat light bands and comic-panel HUD give it a hand-drawn look, and it is gamepad-first with keyboard fallback."
+  ],
+  "audience": [
+    { "title": "Parasite Eve and survival-horror fans", "text": "Play a faithful take on the PE1 battle, fixed cameras, rummaging and payphone saves in a fresh night of horror." },
+    { "title": "Game developers", "text": "Study an Active Time Battle, token-based enemy turns, ray-traced cover and a seeded neighbourhood generator in readable Unity C#." },
+    { "title": "Anyone asking what free assets can do", "text": "See a cel-shaded slice built only from CC0 and OFL content, with nothing bought or ripped." }
+  ],
+  "features": [
+    { "title": "Active Time Battle", "text": "No screen transition: creatures materialize where you stand. The gauge fills in real time with PE1's `(50 + ActiveTime) x gun multiplier`, and a full gauge stops time for Attack, PE, Item, Equip or Escape." },
+    { "title": "Range dome", "text": "Choosing Attack raises a wireframe shell of hexagons sized to the weapon; only enemies inside it can be targeted." },
+    { "title": "Focus and shootdodge", "text": "A perfect dodge slows time for three free moves, and a Max Payne leap lets Kat fire while untouchable. Both are bonuses, never requirements." },
+    { "title": "Guns, katana and grenades", "text": "Pistol, pump shotgun, SMG and bolt-action rifle with PE1 rate-of-fire and burst rules, an active reload, katana arts like Slash and Rush, grenades and flash grenades." },
+    { "title": "Parasite Energy", "text": "Heal, Energy Shot, Haste, Slow and Barrier. PE regenerates in battle, and each cast slows the regeneration, as in PE1." },
+    { "title": "Creatures that take turns", "text": "Packs share attack tokens: one creature stalks, rears up with a red glow, charges and retreats while the rest circle, pace or enrage themselves." },
+    { "title": "Classic cameras, done right", "text": "Fixed cameras that hard-cut, CCTV cameras that servo-pan to follow you, a rail camera on the street, and a direction latch so a cut never reverses your stick." },
+    { "title": "A street worth searching", "text": "A seeded neighbourhood of houses, a grocery store and a square. Hold Interact to rummage through fridges, drawers, coat pockets and dumpsters; a glint marks what is left." },
+    { "title": "Cover that is real geometry", "text": "A fan of rays from attacker to Kat measures how much of her a bench, lamp post or mailbox actually blocks, and cuts the damage by that fraction." }
+  ],
+  "stepsTitle": "Play the night",
+  "steps": [
+    { "title": "Clone it", "text": "Clone the repo; the scene and every generated asset are committed, so there is nothing to build first." },
+    { "title": "Open in Unity", "text": "Open the folder in Unity Hub with Unity 6000.4.3f1." },
+    { "title": "Press Play", "text": "Open `Assets/UnityEve/Scenes/Demo.unity` and press Play, ideally with a gamepad." }
+  ],
+  "quickstart": {
+    "title": "Get the slice",
+    "text": "Unity 6000.4.3f1 with Windows build support, plus the .NET 10 SDK for the fast rules tests.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/Unity.Eve.git\ncd Unity.Eve\n# open in Unity Hub, then Assets/UnityEve/Scenes/Demo.unity and press Play"
+  },
+  "screenshots": [
+    { "src": "docs/images/house-living-room.png", "caption": "Kat in the Mercer living room under a fixed corner camera: cel-shaded light pools, ink lines and comic hatching.", "alt": "Kat in a cel-shaded living room seen from a fixed corner camera" },
+    { "src": "docs/images/battle-command-menu.png", "caption": "Time stops: the command menu over the Mercer kitchen fight.", "alt": "The paused battle command menu in a kitchen" },
+    { "src": "docs/images/battle-range-dome.png", "caption": "The range dome shows exactly what the weapon can reach.", "alt": "A hexagon range dome around Kat during battle" },
+    { "src": "docs/images/focus-perfect-dodge.png", "caption": "Focus: a perfect dodge slows time and offers three free moves.", "alt": "Focus mode with slowed time and three free move options" },
+    { "src": "docs/images/katana-slash.png", "caption": "Katana Slash: a heavy cut with a light trail.", "alt": "Kat performing a katana slash" },
+    { "src": "docs/images/camera-alley-cctv.png", "caption": "The alley, watched by a CCTV camera that pans to follow Kat.", "alt": "An alley seen from a CCTV camera" },
+    { "src": "docs/images/willow-lane.png", "caption": "Willow Lane: seeded houses, porches, fences, driveways and parked cars.", "alt": "A street of generated houses" },
+    { "src": "docs/images/rummage-fridge.png", "caption": "Rummaging through a fridge for supplies.", "alt": "Kat searching a fridge" },
+    { "src": "docs/images/boss-mito-mother.png", "caption": "The Mito Mother in the nave of Saint Ansel's.", "alt": "The Mito Mother boss in a church nave" },
+    { "src": "docs/images/title.png", "caption": "The title screen over Ashgrove Street.", "alt": "The Unity Eve title screen" }
+  ],
+  "stack": ["C#", "Unity 6", "URP 17", "Input System", "CC0 and OFL assets"],
+  "ecosystem": {
+    "text": [
+      "Unity Eve uses the profile, mute and headless conventions every MindAttic Unity game shares through Unity.Shared, and its rules run on an engine-free core at a fixed tick that can replay a fight from a seed and a command log.",
+      "It is finished as a reference prototype: its rules core has been ported number for number into an Unreal Engine version, where all further Eve work continues."
+    ],
+    "related": [
+      { "name": "Unity.Shared", "text": "Profiles, mute and headless mode" },
+      { "name": "MindAttic.Media.Capture", "text": "Screenshot and video capture" }
+    ]
+  },
+  "status": {
+    "stage": "Complete prototype",
+    "headline": "A finished vertical slice, kept as a reference",
+    "text": "The whole night plays: title, five areas, the boss, the ending tally and two optional districts. Nothing more is built here; the design and rules carry on in an Unreal Engine successor.",
+    "milestone": "None: finished as a reference prototype, superseded by the Unreal Engine version."
+  },
+  "callToAction": "Survive the night in Kingsport"
+}
