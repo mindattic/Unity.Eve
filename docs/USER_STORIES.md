@@ -176,6 +176,6 @@ updated: 2026-10-11
 | U.EVE-T59 | 2026-11-26 | chore | wont-do | Delete the old C:\Apps\Unity.Eve player and run.bat now that R:\MindAttic\Apps\Unity.Eve runs from both Debug and Release. Outcome: the folder is gone | portfolio reset: Unity.Eve superseded by Unreal.Eve (archive candidate); owner may delete C:\Apps\Unity.Eve by hand |
 | U.EVE-T60 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | c6a04ae |
 | U.EVE-T61 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
-| U.EVE-T62 | 2026-12-03 | chore | open | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | — |
+| U.EVE-T62 | 2026-12-03 | chore | closed | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | a55e7da |
 | U.EVE-T63 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| U.EVE-T64 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| U.EVE-T64 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
