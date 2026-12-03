@@ -179,3 +179,6 @@ updated: 2026-10-11
 | U.EVE-T62 | 2026-12-03 | chore | closed | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | a55e7da |
 | U.EVE-T63 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
 | U.EVE-T64 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
+| U.EVE-T65 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |
+| U.EVE-T66 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| U.EVE-T67 | 2026-12-03 | fix | open | Use the Release folder: one flat Release deploy, no C:\Apps or Debug/Release paths (MAT-T550) | — |

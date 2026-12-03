@@ -150,7 +150,7 @@ Build/Windows/Unity.Eve.exe -demo
 ./tools/unity.ps1 -Method MindAttic.Media.Capture.Unity.Editor.CaptureBuild.BuildWindows -Log capture-build
 Builds/Capture/Unity.Eve.exe -demo -artifacts artifacts/demo
 
-# The standard launcher: build Debug and Release into R:\MindAttic\Apps\Unity.Eve\{Debug,Release}
+# The standard launcher: build Release flat into <Release folder>\Unity.Eve (Run Debug opens the Unity Editor)
 ./run.ps1                # menu: 1 Redeploy, 2 Run Debug, 3 Run Release (13 = Deploy & Run); run.bat opens the same
 ./run.ps1 -Redeploy -RunRelease
 
@@ -161,7 +161,7 @@ Builds/Capture/Unity.Eve.exe -demo -artifacts artifacts/demo
 
 ### Headless launches
 
-For scripted testing (off by default), `./run.ps1 -Headless` runs the installed Release copy (`R:\MindAttic\Apps\Unity.Eve\Release`;
+For scripted testing (off by default), `./run.ps1 -Headless` runs the installed Release copy (`<Release folder>\Unity.Eve`;
 add `-Redeploy` to build and deploy first) with no window through the shared launcher (`..\Unity.Shared\tools\Start-Headless.ps1`: `--headless -batchmode
 -nographics`) and waits for the `MINDATTIC_HEADLESS_READY` log line. Eve has no main menu (it loads straight into the demo scene),
 so there is nothing further to skip. Without `--headless` nothing changes.

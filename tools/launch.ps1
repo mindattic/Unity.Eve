@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Deploys the current build to R:\MindAttic\Apps\Unity.Eve, then offers Normal Play, Demo +
+  Deploys the current build to <Release folder>\Unity.Eve, then offers Normal Play, Demo +
   Capture, or Quit, run from the Release copy.
 .DESCRIPTION
   Every menu choice launches muted by default (-muted and MINDATTIC_CLI_MUTED=1), Unity.Shared's
@@ -24,7 +24,8 @@ try {
     exit 1
 }
 
-$exe = "R:\MindAttic\Apps\Unity.Eve\Release\Unity.Eve.exe"
+. (Join-Path $PSScriptRoot "..\..\mindattic-agent-standard\shared\paths.ps1")
+$exe = Join-Path (Join-Path (Get-MindAtticRelease) "Unity.Eve") "Unity.Eve.exe"
 if (-not (Test-Path $exe)) {
     Write-Host "Deploy reported success but $exe is missing." -ForegroundColor Red
     exit 1

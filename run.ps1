@@ -6,9 +6,9 @@
 .DESCRIPTION
     Copied from MindAttic.Agency\shared\templates\run.ps1 (Write-RunPs1 in deploy-lib.ps1). run.bat beside it
     (Write-RunBat) opens the same menu on a double-click. Everything else lives in deploy-lib.ps1's Invoke-AppRun:
-      1) Redeploy     build and deploy Debug and Release to R:\MindAttic\Apps\<repo>\{Debug,Release}
-      2) Run Debug    the dev/test copy, in this console; extra arguments pass through to the app
-      3) Run Release  the standalone copy, started the way a double-click would start it
+      1) Redeploy     build Release and deploy it flat to <Release folder>\<repo> (what /release does)
+      2) Run Debug    opens the project in the Unity Editor; Debug is never deployed
+      3) Run Release  the deployed copy, started the way a double-click would start it
     Picks combine: 13 is Deploy & Run (redeploy, then run the installed Release copy).
 
     Finding deploy-lib.ps1, first match wins:
@@ -32,7 +32,7 @@
     .\run.ps1 -Redeploy -Headless               redeploy first, then the same
 
 .PARAMETER Headless
-    Run R:\MindAttic\Apps\Unity.Eve\Release\Unity.Eve.exe with no window through ..\Unity.Shared\tools\Start-Headless.ps1
+    Run <Release folder>\Unity.Eve\Unity.Eve.exe with no window through ..\Unity.Shared\tools\Start-Headless.ps1
     (--headless -batchmode -nographics), wait for its MINDATTIC_HEADLESS_READY log line and exit with that script's code
     (U.EVE-T49). With -Redeploy it deploys first. Extra arguments pass through to the player.
 #>
@@ -88,7 +88,7 @@ function Find-DeployLib {
 
 if ($Headless) {
     if ($Redeploy) { Invoke-AppRun -Repo $PSScriptRoot -Redeploy -DryRun:$DryRun -Override $Override }
-    $release = Get-DeployTarget -RepoName 'Unity.Eve' -Config Release
+    $release = Get-DeployTarget -RepoName 'Unity.Eve'
     $exe = Join-Path $release 'Unity.Eve.exe'
     if ($DryRun) { Write-Host "  would run headless: `"$exe`" $($AppArgs -join ' ')" -ForegroundColor Yellow; return }
     if (-not (Test-Path -LiteralPath $exe)) { throw "No Release build of Unity.Eve in $release; run .\run.ps1 -Redeploy -Headless." }

@@ -15,7 +15,7 @@ with Parasite Eve's Active Time Battle and a perfect-dodge Focus mechanic, built
 ## 2. The milestone: none — superseded by Unreal.Eve {#milestone}
 - **Milestone:** none. This repo is finished as a reference prototype.
 - **Published means:** not shipped further. The last player built here is the one already deployed; no packages
-  go to `R:\MindAttic\Apps\Unity.Eve`.
+  go to `<Release folder>\Unity.Eve`.
 - **The natural stopping point:** it already reached it. Its rules core was ported number for number into
   [Unreal.Eve](../../Unreal.Eve/docs/RELEASE.md) (EveCore, UE-T3), whose BIBLE names Unity.Eve "reference only".
   All Eve work continues there, toward Unreal.Eve MS-30 "Night One, real art".
