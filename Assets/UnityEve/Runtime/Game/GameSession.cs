@@ -336,6 +336,7 @@ namespace Unity.Eve.Game
         {
             var hud = GameHud.Instance;
             hud?.ShowBanner("YOU DIED", "Kingsport keeps her... for now.", 0f);
+            AudioService.Play(SoundId.EnemyDeath);
             yield return new WaitForSecondsRealtime(1.5f);
             // Continue from the last save, or wake at the bus stop.
             _endScreen = true;
@@ -388,6 +389,7 @@ namespace Unity.Eve.Game
             }
             _endScreen = true;
             _player.Controller.Lock();
+            AudioService.Play(SoundId.Victory);
             var story = StoryDirector.Instance;
             var time = System.TimeSpan.FromSeconds(story != null ? story.PlaySeconds : 0f);
             var save = SaveSystem.Read();

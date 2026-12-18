@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Eve.Core.Battle;
 using Unity.Eve.Core.Session;
 using Unity.Eve.Core.Sim;
 using Unity.Eve.Game;
@@ -20,11 +21,14 @@ namespace Unity.Eve.Player
         /// <summary>Minimum fraction of run speed she's eased down to right up against something in her path.</summary>
         [SerializeField] private float _obstacleMinSpeedFactor = 0.3f;
         [SerializeField] private Animator _animator;
+        /// <summary>Metres she covers between footfalls.</summary>
+        [SerializeField] private float _strideLength = 1.2f;
 
         private CharacterController _cc;
         private ObstacleAwareness _awareness;
         private PlayerCharacter _character;
         private GameAuthority _authority;
+        private float _strideTravelled;
 
         /// <summary>Her body as the authority owns it.</summary>
         public PlayerBody Body { get; private set; }
@@ -115,9 +119,25 @@ namespace Unity.Eve.Player
         private void Update()
         {
             var dt = Time.deltaTime;
-            if (dt <= 0f || _animator == null || Body.IsShootdodging) return;
+            if (dt <= 0f || Body.IsShootdodging) return;
+            Footsteps(dt);
+            if (_animator == null) return;
             _animator.SetFloat(AnimParams.Speed, Body.AnimSpeed, 0.08f, dt);
             _animator.SetBool(AnimParams.Backpedal, Body.Backpedaling);
+        }
+
+        private void Footsteps(float dt)
+        {
+            var speed = Body.AnimSpeed;
+            if (speed < 0.2f || !_cc.isGrounded)
+            {
+                _strideTravelled = 0f;
+                return;
+            }
+            _strideTravelled += speed * dt;
+            if (_strideTravelled < _strideLength) return;
+            _strideTravelled -= _strideLength;
+            AudioService.Play(SoundId.Footstep, Mathf.Clamp(speed / BattleConfig.PlayerRunSpeed, 0.4f, 1f));
         }
 
         // ------------------------------------------------------------------ IBodyPhysics

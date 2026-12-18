@@ -397,7 +397,8 @@ namespace Unity.Eve.Battle
                     cam?.AddTrauma(0.3f);
                     break;
                 case BattleCue.Denied:
-                    AudioService.Play(SoundId.UiDeny);
+                    var w = _player.Weapon;
+                    AudioService.Play(w != null && !w.Stats.Melee && _player.RoundsInClip <= 0 ? SoundId.DryFire : SoundId.UiDeny);
                     break;
                 case BattleCue.KatanaDrawn:
                     _player.Katana?.Draw();

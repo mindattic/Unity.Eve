@@ -24,7 +24,11 @@ namespace Unity.Eve.Game
         private int _failures;
         private PlayerCharacter _player;
 
-        public static bool Requested => Environment.GetCommandLineArgs().Contains("-demo");
+        /// <summary><c>--tour</c>: the same self-play as a looping showcase to film. No screenshots, no
+        /// quitting at the end of a lap (it reloads and plays again), saves kept in a temp folder, Esc quits.</summary>
+        public static bool Tour => Environment.GetCommandLineArgs().Contains("--tour");
+
+        public static bool Requested => Tour || Environment.GetCommandLineArgs().Contains("-demo");
 
         private static Autopilot _running;
 
@@ -41,7 +45,9 @@ namespace Unity.Eve.Game
         {
             var args = Environment.GetCommandLineArgs();
             var i = Array.IndexOf(args, "-artifacts");
-            _dir = i >= 0 && i + 1 < args.Length ? args[i + 1] : Path.Combine(Application.dataPath, "..", "artifacts", "demo");
+            _dir = i >= 0 && i + 1 < args.Length ? args[i + 1]
+                : Tour ? Path.Combine(Application.temporaryCachePath, "tour")
+                : Path.Combine(Application.dataPath, "..", "artifacts", "demo");
             // ScreenCapture resolves relative paths against the _Data folder, so pin an absolute path.
             _dir = Path.GetFullPath(_dir);
             Directory.CreateDirectory(_dir);
@@ -49,6 +55,12 @@ namespace Unity.Eve.Game
         }
 
         private static void Log(string message) => Debug.Log($"[Autopilot] {message}");
+
+        private void Update()
+        {
+            if (Tour && UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+                Application.Quit();
+        }
 
         /// <summary>
         /// In batch mode (no window) the HUD panel renders into this texture instead of the screen.
@@ -78,6 +90,11 @@ namespace Unity.Eve.Game
 
         private IEnumerator Shot(string name)
         {
+            if (Tour)
+            {
+                yield return Real(1.5f);
+                yield break;
+            }
             // A batch-mode player draws UI but does not render cameras by itself: render the world
             // camera into the offscreen render target explicitly, let the HUD panel composite it, then
             // read back.
@@ -143,17 +160,27 @@ namespace Unity.Eve.Game
                 Application.Quit(2);
                 yield break;
             }
-            _player = session.Player;
-            _failures = 0;
-            // Never touch a player's real save: the tour saves into its artifacts folder.
-            SaveSystem.PathOverride = Path.Combine(_dir, "save.json");
-            if (File.Exists(SaveSystem.PathOverride)) File.Delete(SaveSystem.PathOverride);
-            // Scripted steps teleport between screens; random encounters only run in their own step.
-            if (ScreenEncounters.Instance != null) ScreenEncounters.Instance.Enabled = false;
+            while (true)
+            {
+                _player = session.Player;
+                _failures = 0;
+                // Never touch a player's real save: the tour saves into its artifacts folder.
+                SaveSystem.PathOverride = Path.Combine(_dir, "save.json");
+                if (File.Exists(SaveSystem.PathOverride)) File.Delete(SaveSystem.PathOverride);
+                // Scripted steps teleport between screens; random encounters only run in their own step.
+                if (ScreenEncounters.Instance != null) ScreenEncounters.Instance.Enabled = false;
 
-            yield return RunTour(session);
+                yield return RunTour(session);
 
-            Log(_failures == 0 ? "PASS tour complete" : $"FAIL {_failures} step(s) failed");
+                Log(_failures == 0 ? "PASS tour complete" : $"FAIL {_failures} step(s) failed");
+                if (!Tour) break;
+                yield return Real(3f);
+                var old = GameSession.Instance;
+                if (old != null) old.ForceReload();
+                yield return WaitForReload(old);
+                session = GameSession.Instance;
+                if (session == null) break;
+            }
             yield return Real(0.5f);
             Application.Quit(_failures == 0 ? 0 : 1);
         }

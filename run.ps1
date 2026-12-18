@@ -26,6 +26,7 @@
     .\run.ps1 -Redeploy -RunDebug --level 3     (a pass-through spelled like a common parameter, e.g. --verbose,
                                                  is taken by PowerShell itself; put it in DebugArgs instead)
     .\run.ps1 -RunRelease                       Run: the installed copy, no build
+    .\run.ps1 -RunTour                          Tour: the installed copy playing itself, looping, for filming
     .\run.ps1 -Redeploy -RunRelease             Deploy & Run
     .\run.ps1 -Redeploy -DryRun  print what would be built and launched, do nothing
     .\run.ps1 -Headless                         the installed Release copy with no window (scripted testing)
@@ -40,6 +41,7 @@ param(
     [switch]$Redeploy,
     [switch]$RunDebug,
     [switch]$RunRelease,
+    [switch]$RunTour,
     [switch]$DryRun,
     [switch]$Headless,
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$AppArgs = @()
@@ -65,6 +67,7 @@ $Override = @{
         $link.Description      = 'Unity.Eve: 1 Redeploy, 2 Run Debug, 3 Run Release'
         $link.Save()
     }
+    Tour        = @('--tour')
     # Configs     = @('Debug', 'Release')       # which configs Redeploy builds
     # Plan        = @{ Kind = 'dotnet'; Projects = @("$PSScriptRoot\src\MyApp\MyApp.csproj") }
 }
@@ -98,5 +101,5 @@ if ($Headless) {
     exit $LASTEXITCODE
 }
 
-Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -DryRun:$DryRun `
+Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -RunTour:$RunTour -DryRun:$DryRun `
     -AppArgs $AppArgs -Override $Override
