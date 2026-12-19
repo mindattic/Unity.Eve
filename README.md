@@ -2,7 +2,7 @@
 # Unity.Eve
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/unity-eve/)**
+[![Unity.Eve tour](https://mindattic.com/projects/unity-eve/shots/unity-eve-shot-00.jpg)](https://mindattic.com/projects/unity-eve/)
 <!-- /mindattic:showcase -->
 
 Cel-shaded survival-horror RPG vertical slice in Unity 6 with Parasite Eve's real-time/pause battle system: one night in Kingsport, from a bus stop to a boss in the church, built entirely from free CC0 and OFL assets, gamepad-first.
